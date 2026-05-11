@@ -1,0 +1,60 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand__mark">OF</div>
+
+      <div>
+        <h1>OpenFinance</h1>
+        <p>Control Center</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      @for (item of navigationItems; track item.route) {
+        <a
+          class="nav__item"
+          [routerLink]="item.route"
+          routerLinkActive="nav__item--active"
+          [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+        >
+          <span class="nav__icon">{{ item.icon }}</span>
+
+          <span>
+            <strong>{{ item.label }}</strong>
+            <small>{{ item.description }}</small>
+          </span>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-card">
+      <span class="sidebar-card__eyebrow">Sandbox mode</span>
+      <strong>Mock data active</strong>
+      <p>Prepared for Open Finance API integration.</p>
+    </div>
+  </aside>
+
+  <section class="workspace">
+    <header class="topbar">
+      <div>
+        <p class="topbar__eyebrow">Fintech operations</p>
+        <h2>OpenFinance Control Center</h2>
+      </div>
+
+      <div class="topbar__actions">
+        <div class="status-pill">
+          <span></span>
+          API mode: mock
+        </div>
+
+        <button type="button">
+          Analyst workspace
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </section>
+</div>

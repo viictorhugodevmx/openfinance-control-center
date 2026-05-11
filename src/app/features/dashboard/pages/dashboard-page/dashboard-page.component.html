@@ -1,0 +1,102 @@
+<section class="dashboard">
+  <div class="hero">
+    <div>
+      <span class="hero__eyebrow">Open finance intelligence</span>
+      <h2>Financial operations overview</h2>
+      <p>
+        Monitor connected customers, banking data health, cashflow behavior and
+        risk signals from a single internal fintech workspace.
+      </p>
+    </div>
+
+    <div class="hero__panel">
+      <span>Consent health</span>
+      <strong>94%</strong>
+      <p>Active permissions across connected accounts</p>
+    </div>
+  </div>
+
+  <section class="metrics-grid">
+    @for (metric of metrics; track metric.label) {
+      <article class="metric-card" [class]="'metric-card--' + metric.status">
+        <p>{{ metric.label }}</p>
+        <strong>{{ metric.value }}</strong>
+        <span>{{ metric.trend }}</span>
+      </article>
+    }
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="panel cashflow-panel">
+      <div class="panel__header">
+        <div>
+          <span>Cashflow monitor</span>
+          <h3>Monthly movement</h3>
+        </div>
+
+        <strong>$6.2M net</strong>
+      </div>
+
+      <div class="cashflow-bars">
+        <div class="bar bar--inflow">
+          <span>Inflow</span>
+          <strong>$18.7M</strong>
+        </div>
+
+        <div class="bar bar--outflow">
+          <span>Outflow</span>
+          <strong>$12.5M</strong>
+        </div>
+
+        <div class="bar bar--projected">
+          <span>Projected balance</span>
+          <strong>$24.1M</strong>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel risk-panel">
+      <div class="panel__header">
+        <div>
+          <span>Risk center</span>
+          <h3>Priority alerts</h3>
+        </div>
+
+        <button type="button">Review</button>
+      </div>
+
+      <div class="risk-score">
+        <strong>78</strong>
+        <span>Average financial score</span>
+      </div>
+
+      <p>
+        9 customers require immediate review due to unusual expenses,
+        irregular income or expired consent.
+      </p>
+    </article>
+
+    <article class="panel activity-panel">
+      <div class="panel__header">
+        <div>
+          <span>Recent activity</span>
+          <h3>Operational events</h3>
+        </div>
+      </div>
+
+      <div class="activity-list">
+        @for (activity of activities; track activity.title) {
+          <div class="activity-item" [class]="'activity-item--' + activity.level">
+            <div class="activity-item__dot"></div>
+
+            <div>
+              <strong>{{ activity.title }}</strong>
+              <p>{{ activity.description }}</p>
+              <small>{{ activity.time }}</small>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+  </section>
+</section>
