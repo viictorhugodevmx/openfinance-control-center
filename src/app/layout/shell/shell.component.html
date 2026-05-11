@@ -47,8 +47,30 @@
           API mode: mock
         </div>
 
-        <button type="button">
-          Analyst workspace
+        @if (session(); as currentSession) {
+          <div class="user-chip">
+            <div class="user-chip__avatar">
+              {{ currentSession.user.avatarInitials }}
+            </div>
+
+            <div>
+              <strong>{{ currentSession.user.name }}</strong>
+              <small>{{ currentSession.user.role }}</small>
+            </div>
+          </div>
+        } @else {
+          <div class="user-chip">
+            <div class="user-chip__avatar">GU</div>
+
+            <div>
+              <strong>Guest user</strong>
+              <small>demo mode</small>
+            </div>
+          </div>
+        }
+
+        <button type="button" (click)="logout()">
+          Logout
         </button>
       </div>
     </header>

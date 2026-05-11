@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+
+import { AuthService } from '../../core/auth/auth.service';
 
 interface NavigationItem {
   label: string;
@@ -15,6 +17,11 @@ interface NavigationItem {
   styleUrl: './shell.component.scss'
 })
 export class ShellComponent {
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+
+  readonly session = this.authService.session;
+
   readonly navigationItems: NavigationItem[] = [
     {
       label: 'Dashboard',
@@ -65,4 +72,9 @@ export class ShellComponent {
       description: 'Executive summaries'
     }
   ];
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigateByUrl('/login');
+  }
 }

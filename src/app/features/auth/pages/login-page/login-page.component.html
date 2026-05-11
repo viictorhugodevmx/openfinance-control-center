@@ -1,0 +1,91 @@
+<section class="login-page">
+  <div class="login-shell">
+    <article class="login-brand">
+      <div class="brand-badge">OF</div>
+
+      <span class="eyebrow">Open finance sandbox</span>
+
+      <h1>Control Center for connected financial intelligence.</h1>
+
+      <p>
+        Simulate an internal fintech workspace to monitor customers,
+        accounts, transactions, consent health and risk signals.
+      </p>
+
+      <div class="brand-grid">
+        <div>
+          <strong>3,902</strong>
+          <span>Linked accounts</span>
+        </div>
+
+        <div>
+          <strong>94%</strong>
+          <span>Consent health</span>
+        </div>
+
+        <div>
+          <strong>42</strong>
+          <span>Risk alerts</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="login-card">
+      <div class="login-card__header">
+        <span>Secure workspace</span>
+        <h2>Sign in</h2>
+        <p>Use a demo user to access the fintech control panel.</p>
+      </div>
+
+      <form class="login-form" (ngSubmit)="login()">
+        <label>
+          Email
+          <input
+            type="email"
+            [ngModel]="email()"
+            (ngModelChange)="updateEmail($event)"
+            name="email"
+            placeholder="admin@openfinance.test"
+          />
+        </label>
+
+        <label>
+          Password
+          <input
+            type="password"
+            [ngModel]="password()"
+            (ngModelChange)="updatePassword($event)"
+            name="password"
+            placeholder="admin123"
+          />
+        </label>
+
+        @if (errorMessage()) {
+          <div class="error-message">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <button type="submit" [disabled]="!canSubmit()">
+          Enter control center
+        </button>
+      </form>
+
+      <div class="demo-users">
+        <p>Demo users</p>
+
+        <div class="demo-users__grid">
+          @for (user of demoUsers; track user.email) {
+            <button
+              type="button"
+              (click)="useDemoUser(user.email, user.password)"
+            >
+              <strong>{{ user.label }}</strong>
+              <span>{{ user.role }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

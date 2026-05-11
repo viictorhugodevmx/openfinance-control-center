@@ -1,12 +1,20 @@
 import { Routes } from '@angular/router';
 
-import { ShellComponent } from './layout/shell/shell.component';
+import { LoginPageComponent } from './features/auth/pages/login-page/login-page.component';
 import { DashboardPageComponent } from './features/dashboard/pages/dashboard-page/dashboard-page.component';
+import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
+import { ShellComponent } from './layout/shell/shell.component';
 
 export const routes: Routes = [
   {
+    path: 'login',
+    component: LoginPageComponent
+  },
+  {
     path: '',
     component: ShellComponent,
+    canActivate: [authGuard],
     children: [
       {
         path: '',
@@ -15,7 +23,11 @@ export const routes: Routes = [
       },
       {
         path: 'dashboard',
-        component: DashboardPageComponent
+        component: DashboardPageComponent,
+        canActivate: [roleGuard],
+        data: {
+          roles: ['admin', 'analyst', 'risk']
+        }
       }
     ]
   },
