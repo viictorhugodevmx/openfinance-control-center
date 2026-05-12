@@ -1,3 +1,47 @@
+.dashboard-loading,
+.dashboard-empty {
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at top, rgba(37, 99, 235, 0.16), transparent 34%),
+    rgba(255, 255, 255, 0.86);
+  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.08);
+
+  strong {
+    display: block;
+    color: #0f172a;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: #64748b;
+  }
+}
+
+.dashboard-loading {
+  gap: 18px;
+}
+
+.loading-orb {
+  width: 58px;
+  height: 58px;
+  border: 5px solid rgba(37, 99, 235, 0.16);
+  border-top-color: #2563eb;
+  border-radius: 999px;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .dashboard {
   display: grid;
   gap: 24px;

@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 
 import { LoginPageComponent } from './features/auth/pages/login-page/login-page.component';
+import { CustomerDetailPageComponent } from './features/customers/pages/customer-detail-page/customer-detail-page.component';
+import { CustomersPageComponent } from './features/customers/pages/customers-page/customers-page.component';
 import { DashboardPageComponent } from './features/dashboard/pages/dashboard-page/dashboard-page.component';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
@@ -24,6 +26,22 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         component: DashboardPageComponent,
+        canActivate: [roleGuard],
+        data: {
+          roles: ['admin', 'analyst', 'risk']
+        }
+      },
+      {
+        path: 'customers',
+        component: CustomersPageComponent,
+        canActivate: [roleGuard],
+        data: {
+          roles: ['admin', 'analyst', 'risk']
+        }
+      },
+      {
+        path: 'customers/:id',
+        component: CustomerDetailPageComponent,
         canActivate: [roleGuard],
         data: {
           roles: ['admin', 'analyst', 'risk']

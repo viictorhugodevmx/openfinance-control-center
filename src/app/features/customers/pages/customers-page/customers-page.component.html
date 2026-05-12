@@ -1,0 +1,179 @@
+<section class="customers-page">
+  <div class="page-hero">
+    <div>
+      <span class="eyebrow">Customer intelligence</span>
+      <h2>Connected customers</h2>
+      <p>
+        Review open finance customers, consent status, account coverage,
+        financial score and risk exposure from one operational view.
+      </p>
+    </div>
+
+    <a routerLink="/dashboard">Back to dashboard</a>
+  </div>
+
+  <section class="summary-grid">
+    <article>
+      <span>Total customers</span>
+      <strong>{{ totalCustomers() }}</strong>
+      <p>Profiles available</p>
+    </article>
+
+    <article>
+      <span>Avg. financial score</span>
+      <strong>{{ avgScore() }}</strong>
+      <p>Across connected users</p>
+    </article>
+
+    <article>
+      <span>Active consents</span>
+      <strong>{{ activeConsents() }}</strong>
+      <p>Ready for data refresh</p>
+    </article>
+
+    <article>
+      <span>High risk</span>
+      <strong>{{ highRiskCustomers() }}</strong>
+      <p>Need immediate review</p>
+    </article>
+  </section>
+
+  <section class="filters-panel">
+    <label>
+      Search
+      <input
+        type="search"
+        placeholder="Search by name, email or segment..."
+        [value]="searchTerm()"
+        (input)="updateSearchTerm($any($event.target).value)"
+      />
+    </label>
+
+    <label>
+      Risk
+      <select
+        [value]="selectedRisk()"
+        (change)="updateRisk($any($event.target).value)"
+      >
+        <option value="all">All risks</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </label>
+
+    <label>
+      Consent
+      <select
+        [value]="selectedConsent()"
+        (change)="updateConsent($any($event.target).value)"
+      >
+        <option value="all">All consents</option>
+        <option value="active">Active</option>
+        <option value="expired">Expired</option>
+        <option value="revoked">Revoked</option>
+        <option value="pending">Pending</option>
+      </select>
+    </label>
+  </section>
+
+  @if (isLoading()) {
+    <section class="state-card">
+      <div class="loading-orb"></div>
+      <strong>Loading customers...</strong>
+      <p>Preparing customer intelligence and consent status.</p>
+    </section>
+  } @else {
+    @if (filteredCustomers().length) {
+      <section class="customers-table-card">
+        <div class="table-header">
+          <div>
+            <span>Customer portfolio</span>
+            <h3>{{ filteredCustomers().length }} results</h3>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Segment</th>
+                <th>Score</th>
+                <th>Risk</th>
+                <th>Consent</th>
+                <th>Accounts</th>
+                <th>Monthly flow</th>
+                <th>Last activity</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (customer of filteredCustomers(); track customer.id) {
+                <tr>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="avatar">
+                        {{ customer.name.slice(0, 2).toUpperCase() }}
+                      </div>
+
+                      <div>
+                        <strong>{{ customer.name }}</strong>
+                        <span>{{ customer.email }}</span>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <span class="segment-pill">
+                      {{ getSegmentLabel(customer.segment) }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <strong class="score">{{ customer.financialScore }}</strong>
+                  </td>
+
+                  <td>
+                    <span class="badge" [class]="'badge--risk-' + customer.riskLevel">
+                      {{ customer.riskLevel }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <span class="badge" [class]="'badge--consent-' + customer.consentStatus">
+                      {{ customer.consentStatus }}
+                    </span>
+                  </td>
+
+                  <td>{{ customer.connectedAccounts }}</td>
+
+                  <td>
+                    <div class="flow-cell">
+                      <span>In {{ formatMoney(customer.monthlyInflow) }}</span>
+                      <small>Out {{ formatMoney(customer.monthlyOutflow) }}</small>
+                    </div>
+                  </td>
+
+                  <td>{{ formatDate(customer.lastActivityAt) }}</td>
+
+                  <td>
+                    <a class="details-link" [routerLink]="['/customers', customer.id]">
+                      Details
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    } @else {
+      <section class="state-card">
+        <strong>No customers found</strong>
+        <p>Try another search term, risk level or consent status.</p>
+      </section>
+    }
+  }
+</section>
