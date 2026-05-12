@@ -1,0 +1,359 @@
+.consents-page {
+  display: grid;
+  gap: 22px;
+}
+
+.page-hero,
+.filters-panel,
+.consent-card,
+.state-card {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.06);
+}
+
+.page-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 28px;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at top right, rgba(124, 58, 237, 0.18), transparent 30%),
+    rgba(255, 255, 255, 0.9);
+
+  h2 {
+    margin: 8px 0 10px;
+    color: #0f172a;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.06em;
+  }
+
+  p {
+    max-width: 780px;
+    margin: 0;
+    color: #64748b;
+    line-height: 1.7;
+  }
+
+  a {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    padding: 11px 15px;
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 900;
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.18);
+  }
+}
+
+.eyebrow {
+  color: #7c3aed;
+  font-size: 0.74rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+
+  article {
+    padding: 20px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.05);
+  }
+
+  span {
+    color: #64748b;
+    font-size: 0.8rem;
+    font-weight: 900;
+  }
+
+  strong {
+    display: block;
+    margin-top: 10px;
+    color: #0f172a;
+    font-size: 1.7rem;
+    letter-spacing: -0.06em;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    font-weight: 750;
+  }
+}
+
+.filters-panel {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) 190px;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 24px;
+
+  label {
+    display: grid;
+    gap: 7px;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 950;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  input,
+  select {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 13px 14px;
+    outline: none;
+    background: #ffffff;
+    color: #0f172a;
+    text-transform: none;
+    letter-spacing: 0;
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+
+    &:focus {
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+    }
+  }
+}
+
+.consent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.consent-card {
+  display: grid;
+  gap: 18px;
+  border-radius: 28px;
+  padding: 22px;
+  overflow: hidden;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 6px;
+    background: #7c3aed;
+  }
+}
+
+.consent-card--active::before {
+  background: #2563eb;
+}
+
+.consent-card--expired::before {
+  background: #f97316;
+}
+
+.consent-card--revoked::before {
+  background: #dc2626;
+}
+
+.consent-card--pending::before {
+  background: #eab308;
+}
+
+.consent-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+
+  a {
+    display: block;
+    margin-top: 5px;
+    color: #0f172a;
+    font-size: 1.1rem;
+    font-weight: 950;
+
+    &:hover {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+  }
+}
+
+.provider {
+  color: #7c3aed;
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.status-pill {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 0.74rem;
+  font-weight: 950;
+  text-transform: capitalize;
+}
+
+.status-pill--active {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-pill--expired {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.status-pill--revoked {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-pill--pending {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.scope-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  span {
+    border-radius: 999px;
+    padding: 7px 10px;
+    background: #f5f3ff;
+    color: #5b21b6;
+    font-size: 0.74rem;
+    font-weight: 950;
+  }
+}
+
+.consent-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+
+  div {
+    border-radius: 16px;
+    padding: 12px;
+    background: #f8fafc;
+  }
+
+  span {
+    display: block;
+    color: #64748b;
+    font-size: 0.7rem;
+    font-weight: 950;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  strong {
+    display: block;
+    margin-top: 5px;
+    color: #0f172a;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+}
+
+.expiration-box {
+  border-radius: 18px;
+  padding: 14px;
+  background:
+    linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(37, 99, 235, 0.08));
+
+  strong {
+    display: block;
+    color: #0f172a;
+    font-size: 1rem;
+  }
+
+  span {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 850;
+  }
+}
+
+.state-card {
+  min-height: 340px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 28px;
+  border-radius: 28px;
+
+  strong {
+    display: block;
+    color: #0f172a;
+    font-size: 1.05rem;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: #64748b;
+  }
+}
+
+.loading-orb {
+  width: 52px;
+  height: 52px;
+  border: 5px solid rgba(124, 58, 237, 0.16);
+  border-top-color: #7c3aed;
+  border-radius: 999px;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1080px) {
+  .summary-grid,
+  .consent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .consent-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-hero {
+    flex-direction: column;
+
+    a {
+      width: 100%;
+      text-align: center;
+    }
+  }
+
+  .summary-grid,
+  .filters-panel,
+  .consent-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .consent-card__header {
+    flex-direction: column;
+  }
+}

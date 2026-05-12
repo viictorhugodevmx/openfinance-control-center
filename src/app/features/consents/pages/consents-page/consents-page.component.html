@@ -1,0 +1,134 @@
+<section class="consents-page">
+  <div class="page-hero">
+    <div>
+      <span class="eyebrow">Open finance access</span>
+      <h2>Consent Center</h2>
+      <p>
+        Monitor customer data permissions, granted scopes, expiration windows
+        and synchronization readiness across connected providers.
+      </p>
+    </div>
+
+    <a routerLink="/dashboard">Back to dashboard</a>
+  </div>
+
+  <section class="summary-grid">
+    <article>
+      <span>Consent health</span>
+      <strong>{{ consentHealth() }}%</strong>
+      <p>Active permissions ratio</p>
+    </article>
+
+    <article>
+      <span>Active</span>
+      <strong>{{ activeConsents() }}</strong>
+      <p>Ready for data refresh</p>
+    </article>
+
+    <article>
+      <span>Blocked</span>
+      <strong>{{ blockedConsents() }}</strong>
+      <p>Expired or revoked</p>
+    </article>
+
+    <article>
+      <span>Pending</span>
+      <strong>{{ pendingConsents() }}</strong>
+      <p>Waiting authorization</p>
+    </article>
+  </section>
+
+  <section class="filters-panel">
+    <label>
+      Search
+      <input
+        type="search"
+        placeholder="Search customer, provider or scope..."
+        [value]="searchTerm()"
+        (input)="updateSearchTerm($any($event.target).value)"
+      />
+    </label>
+
+    <label>
+      Status
+      <select
+        [value]="selectedStatus()"
+        (change)="updateStatus($any($event.target).value)"
+      >
+        <option value="all">All status</option>
+        <option value="active">Active</option>
+        <option value="expired">Expired</option>
+        <option value="revoked">Revoked</option>
+        <option value="pending">Pending</option>
+      </select>
+    </label>
+  </section>
+
+  @if (isLoading()) {
+    <section class="state-card">
+      <div class="loading-orb"></div>
+      <strong>Loading consents...</strong>
+      <p>Preparing access status, scopes and synchronization readiness.</p>
+    </section>
+  } @else {
+    @if (filteredConsents().length) {
+      <section class="consent-grid">
+        @for (consent of filteredConsents(); track consent.id) {
+          <article class="consent-card" [class]="'consent-card--' + consent.status">
+            <div class="consent-card__header">
+              <div>
+                <span class="provider">{{ consent.provider }}</span>
+
+                <a [routerLink]="['/customers', consent.customerId]">
+                  {{ consent.customerName }}
+                </a>
+              </div>
+
+              <strong class="status-pill" [class]="'status-pill--' + consent.status">
+                {{ consent.status }}
+              </strong>
+            </div>
+
+            <div class="scope-list">
+              @for (scope of consent.scopes; track scope) {
+                <span>{{ getScopeLabel(scope) }}</span>
+              }
+            </div>
+
+            <div class="consent-meta">
+              <div>
+                <span>Created</span>
+                <strong>{{ formatDate(consent.createdAt) }}</strong>
+              </div>
+
+              <div>
+                <span>Expires</span>
+                <strong>{{ formatDate(consent.expiresAt) }}</strong>
+              </div>
+
+              <div>
+                <span>Last sync</span>
+                <strong>{{ formatDate(consent.lastSyncAt) }}</strong>
+              </div>
+            </div>
+
+            <div class="expiration-box">
+              @if (getDaysToExpire(consent.expiresAt) >= 0) {
+                <strong>{{ getDaysToExpire(consent.expiresAt) }} days left</strong>
+                <span>Consent expiration window</span>
+              } @else {
+                <strong>Expired {{ getDaysToExpire(consent.expiresAt) * -1 }} days ago</strong>
+                <span>Renewal required</span>
+              }
+            </div>
+          </article>
+        }
+      </section>
+    } @else {
+      <section class="state-card">
+        <strong>No consents found</strong>
+        <p>Try another search term or status filter.</p>
+      </section>
+    }
+  }
+</section>

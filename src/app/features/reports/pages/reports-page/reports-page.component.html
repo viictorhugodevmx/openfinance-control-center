@@ -1,0 +1,132 @@
+<section class="reports-page">
+  <div class="page-hero">
+    <div>
+      <span class="eyebrow">Executive reporting</span>
+      <h2>Reports workspace</h2>
+      <p>
+        Generate operational summaries from customers, accounts, transactions,
+        cashflow, risk and consent data for fintech decision-making.
+      </p>
+    </div>
+
+    <a routerLink="/dashboard">Back to dashboard</a>
+  </div>
+
+  @if (isLoading()) {
+    <section class="state-card">
+      <div class="loading-orb"></div>
+      <strong>Loading reports...</strong>
+      <p>Preparing customer, accounts, risk, cashflow and consent summaries.</p>
+    </section>
+  } @else {
+    <section class="summary-grid">
+      <article>
+        <span>Customers</span>
+        <strong>{{ customers().length }}</strong>
+        <p>Included in reports</p>
+      </article>
+
+      <article>
+        <span>Accounts</span>
+        <strong>{{ accounts().length }}</strong>
+        <p>Connected sources</p>
+      </article>
+
+      <article>
+        <span>MXN balance</span>
+        <strong>{{ formatMoney(totalMxnBalance()) }}</strong>
+        <p>Across connected accounts</p>
+      </article>
+
+      <article>
+        <span>Consent health</span>
+        <strong>{{ activeConsentRatio() }}%</strong>
+        <p>Active permission ratio</p>
+      </article>
+    </section>
+
+    <section class="reports-grid">
+      <article class="reports-list-panel">
+        <div class="panel-heading">
+          <span>Available reports</span>
+          <h3>Operational report catalog</h3>
+        </div>
+
+        <div class="report-list">
+          @for (report of reportCards(); track report.title) {
+            <button
+              type="button"
+              class="report-card"
+              [class.report-card--active]="selectedReport()?.title === report.title"
+              [class]="'report-card--' + report.status"
+              (click)="selectReport(report)"
+            >
+              <div>
+                <strong>{{ report.title }}</strong>
+                <p>{{ report.description }}</p>
+              </div>
+
+              <span>{{ report.metric }}</span>
+            </button>
+          }
+        </div>
+      </article>
+
+      <article class="report-preview-panel">
+        @if (selectedReport(); as report) {
+          <div class="panel-heading">
+            <span>Report preview</span>
+            <h3>{{ report.title }}</h3>
+          </div>
+
+          <div class="preview-card" [class]="'preview-card--' + report.type">
+            <span class="preview-card__type">{{ report.type }}</span>
+            <strong>{{ report.metric }}</strong>
+            <p>{{ report.description }}</p>
+          </div>
+
+          <div class="preview-metrics">
+            <div>
+              <span>Total customers</span>
+              <strong>{{ customers().length }}</strong>
+            </div>
+
+            <div>
+              <span>High risk</span>
+              <strong>{{ highRiskCustomers() }}</strong>
+            </div>
+
+            <div>
+              <span>Net cashflow</span>
+              <strong>{{ formatMoney(totalIncomeMxn() - totalExpenseMxn()) }}</strong>
+            </div>
+
+            <div>
+              <span>Active consent</span>
+              <strong>{{ activeConsentRatio() }}%</strong>
+            </div>
+          </div>
+
+          <div class="export-box">
+            <div>
+              <strong>Export simulation</strong>
+              <p>
+                This frontend-only lab simulates report generation. In a real
+                implementation this action would request a PDF, CSV or Excel file.
+              </p>
+            </div>
+
+            <button type="button" (click)="simulateExport(report)">
+              Simulate export
+            </button>
+          </div>
+        } @else {
+          <section class="state-card state-card--compact">
+            <strong>No report selected</strong>
+            <p>Select a report from the catalog.</p>
+          </section>
+        }
+      </article>
+    </section>
+  }
+</section>
