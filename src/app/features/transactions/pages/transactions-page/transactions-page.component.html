@@ -1,0 +1,213 @@
+<section class="transactions-page">
+  <div class="page-hero">
+    <div>
+      <span class="eyebrow">Financial activity</span>
+      <h2>Transactions monitor</h2>
+      <p>
+        Analyze incoming and outgoing transactions, categories, operational
+        status and risk signals across connected open finance accounts.
+      </p>
+    </div>
+
+    <a routerLink="/dashboard">Back to dashboard</a>
+  </div>
+
+  <section class="summary-grid">
+    <article>
+      <span>Total transactions</span>
+      <strong>{{ totalTransactions() }}</strong>
+      <p>Movements available</p>
+    </article>
+
+    <article>
+      <span>Posted</span>
+      <strong>{{ postedTransactions() }}</strong>
+      <p>Confirmed activity</p>
+    </article>
+
+    <article>
+      <span>Flagged</span>
+      <strong>{{ flaggedTransactions() }}</strong>
+      <p>Need review</p>
+    </article>
+
+    <article>
+      <span>Net MXN flow</span>
+      <strong>{{ formatMoney(totalIncomeMxn() - totalExpenseMxn(), 'MXN') }}</strong>
+      <p>Income minus expense</p>
+    </article>
+  </section>
+
+  <section class="filters-panel">
+    <label>
+      Search
+      <input
+        type="search"
+        placeholder="Search customer, bank, description or category..."
+        [value]="searchTerm()"
+        (input)="updateSearchTerm($any($event.target).value)"
+      />
+    </label>
+
+    <label>
+      Type
+      <select [value]="selectedType()" (change)="updateType($any($event.target).value)">
+        <option value="all">All types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+    </label>
+
+    <label>
+      Risk
+      <select [value]="selectedRisk()" (change)="updateRisk($any($event.target).value)">
+        <option value="all">All risk</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </label>
+
+    <label>
+      Status
+      <select [value]="selectedStatus()" (change)="updateStatus($any($event.target).value)">
+        <option value="all">All status</option>
+        <option value="posted">Posted</option>
+        <option value="pending">Pending</option>
+        <option value="flagged">Flagged</option>
+        <option value="reversed">Reversed</option>
+      </select>
+    </label>
+
+    <label>
+      Category
+      <select [value]="selectedCategory()" (change)="updateCategory($any($event.target).value)">
+        <option value="all">All categories</option>
+        <option value="payroll">Payroll</option>
+        <option value="sales">Sales</option>
+        <option value="suppliers">Suppliers</option>
+        <option value="rent">Rent</option>
+        <option value="utilities">Utilities</option>
+        <option value="taxes">Taxes</option>
+        <option value="loan_payment">Loan payment</option>
+        <option value="transfer">Transfer</option>
+        <option value="card_payment">Card payment</option>
+        <option value="investment">Investment</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+  </section>
+
+  @if (isLoading()) {
+    <section class="state-card">
+      <div class="loading-orb"></div>
+      <strong>Loading transactions...</strong>
+      <p>Preparing financial activity, categories and risk signals.</p>
+    </section>
+  } @else {
+    @if (filteredTransactions().length) {
+      <section class="transactions-table-card">
+        <div class="table-header">
+          <div>
+            <span>Transaction ledger</span>
+            <h3>{{ filteredTransactions().length }} results</h3>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Transaction</th>
+                <th>Customer</th>
+                <th>Account</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Risk</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (transaction of filteredTransactions(); track transaction.id) {
+                <tr>
+                  <td>
+                    <div class="transaction-cell">
+                      <div
+                        class="transaction-icon"
+                        [class.transaction-icon--expense]="transaction.type === 'expense'"
+                      >
+                        {{ transaction.type === 'income' ? '↑' : '↓' }}
+                      </div>
+
+                      <div>
+                        <strong>{{ transaction.description }}</strong>
+                        <span>{{ transaction.id }}</span>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <a class="customer-link" [routerLink]="['/customers', transaction.customerId]">
+                      {{ transaction.customerName }}
+                    </a>
+                  </td>
+
+                  <td>
+                    <div class="account-mini">
+                      <strong>{{ transaction.bankName }}</strong>
+                      <span>{{ transaction.accountNumberMask }}</span>
+                    </div>
+                  </td>
+
+                  <td>
+                    <span class="category-pill">
+                      {{ getCategoryLabel(transaction.category) }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <span class="type-pill" [class]="'type-pill--' + transaction.type">
+                      {{ transaction.type }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <strong
+                      class="money"
+                      [class.money--expense]="transaction.type === 'expense'"
+                    >
+                      {{ transaction.type === 'expense' ? '-' : '+' }}
+                      {{ formatMoney(transaction.amount, transaction.currency) }}
+                    </strong>
+                  </td>
+
+                  <td>
+                    <span class="badge" [class]="'badge--risk-' + transaction.riskLevel">
+                      {{ transaction.riskLevel }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <span class="badge" [class]="'badge--status-' + transaction.status">
+                      {{ transaction.status }}
+                    </span>
+                  </td>
+
+                  <td>{{ formatDate(transaction.date) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    } @else {
+      <section class="state-card">
+        <strong>No transactions found</strong>
+        <p>Try another search term, type, risk, status or category.</p>
+      </section>
+    }
+  }
+</section>
