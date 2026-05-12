@@ -1,10 +1,131 @@
-<section class="customer-detail-placeholder">
-  <span>Customer detail</span>
-  <h2>Customer detail workspace</h2>
-  <p>
-    This view is ready for the next step. We will connect customer profile,
-    accounts, transactions, risk and consent information here.
-  </p>
+@if (isLoading()) {
+  <section class="detail-state">
+    <div class="loading-orb"></div>
+    <strong>Loading customer profile...</strong>
+    <p>Preparing financial score, consent status and cashflow context.</p>
+  </section>
+} @else {
+  @if (customer(); as data) {
+    <section class="customer-detail-page">
+      <div class="detail-hero">
+        <div>
+          <a routerLink="/customers" class="back-link">← Back to customers</a>
 
-  <a routerLink="/customers">Back to customers</a>
-</section>
+          <span class="eyebrow">Customer profile</span>
+          <h2>{{ data.name }}</h2>
+
+          <p>
+            Connected customer profile with open finance consent, account coverage,
+            financial score, monthly movement and risk interpretation.
+          </p>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-avatar">
+            {{ data.name.slice(0, 2).toUpperCase() }}
+          </div>
+
+          <strong>{{ data.financialScore }}</strong>
+          <span>Financial score</span>
+        </div>
+      </div>
+
+      <section class="detail-grid">
+        <article class="info-panel identity-panel">
+          <div class="panel-heading">
+            <span>Identity</span>
+            <h3>Customer information</h3>
+          </div>
+
+          <div class="info-list">
+            <div>
+              <span>Email</span>
+              <strong>{{ data.email }}</strong>
+            </div>
+
+            <div>
+              <span>Phone</span>
+              <strong>{{ data.phone }}</strong>
+            </div>
+
+            <div>
+              <span>Segment</span>
+              <strong>{{ data.segment }}</strong>
+            </div>
+
+            <div>
+              <span>Last activity</span>
+              <strong>{{ formatDate(data.lastActivityAt) }}</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="info-panel status-panel">
+          <div class="panel-heading">
+            <span>Open finance</span>
+            <h3>Consent status</h3>
+          </div>
+
+          <div class="consent-card" [class]="'consent-card--' + data.consentStatus">
+            <strong>{{ data.consentStatus }}</strong>
+            <p>
+              Current data access status for account and transaction synchronization.
+            </p>
+          </div>
+
+          <div class="mini-stat">
+            <span>Connected accounts</span>
+            <strong>{{ data.connectedAccounts }}</strong>
+          </div>
+        </article>
+
+        <article class="info-panel cashflow-panel">
+          <div class="panel-heading">
+            <span>Cashflow</span>
+            <h3>Monthly movement</h3>
+          </div>
+
+          <div class="cashflow-summary">
+            <div>
+              <span>Inflow</span>
+              <strong>{{ formatMoney(data.monthlyInflow) }}</strong>
+            </div>
+
+            <div>
+              <span>Outflow</span>
+              <strong>{{ formatMoney(data.monthlyOutflow) }}</strong>
+            </div>
+
+            <div>
+              <span>Net</span>
+              <strong>{{ formatMoney(netCashflow()) }}</strong>
+            </div>
+          </div>
+
+          <div class="cashflow-status" [class.cashflow-status--negative]="netCashflow() < 0">
+            {{ cashflowStatus() }}
+          </div>
+        </article>
+
+        <article class="info-panel risk-panel">
+          <div class="panel-heading">
+            <span>Risk</span>
+            <h3>Risk interpretation</h3>
+          </div>
+
+          <div class="risk-badge" [class]="'risk-badge--' + data.riskLevel">
+            {{ data.riskLevel }} risk
+          </div>
+
+          <p>{{ riskMessage() }}</p>
+        </article>
+      </section>
+    </section>
+  } @else {
+    <section class="detail-state">
+      <strong>Customer not found</strong>
+      <p>The selected customer does not exist or is not available in this workspace.</p>
+      <a routerLink="/customers">Back to customers</a>
+    </section>
+  }
+}

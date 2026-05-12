@@ -1,0 +1,189 @@
+<section class="accounts-page">
+  <div class="page-hero">
+    <div>
+      <span class="eyebrow">Connected banking</span>
+      <h2>Accounts workspace</h2>
+      <p>
+        Monitor connected bank accounts, balances, sync status and account-level
+        exposure across customers using an open finance operational view.
+      </p>
+    </div>
+
+    <a routerLink="/dashboard">Back to dashboard</a>
+  </div>
+
+  <section class="summary-grid">
+    <article>
+      <span>Total accounts</span>
+      <strong>{{ totalAccounts() }}</strong>
+      <p>Connected sources</p>
+    </article>
+
+    <article>
+      <span>Active accounts</span>
+      <strong>{{ activeAccounts() }}</strong>
+      <p>Healthy sync</p>
+    </article>
+
+    <article>
+      <span>Restricted</span>
+      <strong>{{ restrictedAccounts() }}</strong>
+      <p>Need operational review</p>
+    </article>
+
+    <article>
+      <span>Total MXN balance</span>
+      <strong>{{ formatMoney(totalMxnBalance(), 'MXN') }}</strong>
+      <p>Across MXN accounts</p>
+    </article>
+  </section>
+
+  <section class="filters-panel">
+    <label>
+      Search
+      <input
+        type="search"
+        placeholder="Search customer, bank or account..."
+        [value]="searchTerm()"
+        (input)="updateSearchTerm($any($event.target).value)"
+      />
+    </label>
+
+    <label>
+      Status
+      <select
+        [value]="selectedStatus()"
+        (change)="updateStatus($any($event.target).value)"
+      >
+        <option value="all">All status</option>
+        <option value="active">Active</option>
+        <option value="sync_pending">Sync pending</option>
+        <option value="restricted">Restricted</option>
+        <option value="closed">Closed</option>
+      </select>
+    </label>
+
+    <label>
+      Currency
+      <select
+        [value]="selectedCurrency()"
+        (change)="updateCurrency($any($event.target).value)"
+      >
+        <option value="all">All currencies</option>
+        <option value="MXN">MXN</option>
+        <option value="USD">USD</option>
+      </select>
+    </label>
+
+    <label>
+      Type
+      <select
+        [value]="selectedType()"
+        (change)="updateType($any($event.target).value)"
+      >
+        <option value="all">All types</option>
+        <option value="checking">Checking</option>
+        <option value="savings">Savings</option>
+        <option value="credit">Credit</option>
+        <option value="investment">Investment</option>
+      </select>
+    </label>
+  </section>
+
+  @if (isLoading()) {
+    <section class="state-card">
+      <div class="loading-orb"></div>
+      <strong>Loading accounts...</strong>
+      <p>Preparing balances, sync state and banking coverage.</p>
+    </section>
+  } @else {
+    @if (filteredAccounts().length) {
+      <section class="accounts-table-card">
+        <div class="table-header">
+          <div>
+            <span>Banking portfolio</span>
+            <h3>{{ filteredAccounts().length }} results</h3>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Currency</th>
+                <th>Balance</th>
+                <th>Available</th>
+                <th>Status</th>
+                <th>Last sync</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (account of filteredAccounts(); track account.id) {
+                <tr>
+                  <td>
+                    <div class="account-cell">
+                      <div class="bank-icon">
+                        {{ account.bankName.slice(0, 2).toUpperCase() }}
+                      </div>
+
+                      <div>
+                        <strong>{{ account.bankName }}</strong>
+                        <span>{{ account.accountNumberMask }}</span>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <a class="customer-link" [routerLink]="['/customers', account.customerId]">
+                      {{ account.customerName }}
+                    </a>
+                  </td>
+
+                  <td>
+                    <span class="type-pill">
+                      {{ getTypeLabel(account.accountType) }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <strong>{{ account.currency }}</strong>
+                  </td>
+
+                  <td>
+                    <strong
+                      class="money"
+                      [class.money--negative]="account.balance < 0"
+                    >
+                      {{ formatMoney(account.balance, account.currency) }}
+                    </strong>
+                  </td>
+
+                  <td>
+                    {{ formatMoney(account.availableBalance, account.currency) }}
+                  </td>
+
+                  <td>
+                    <span class="badge" [class]="'badge--' + account.status">
+                      {{ account.status.replace('_', ' ') }}
+                    </span>
+                  </td>
+
+                  <td>{{ formatDate(account.lastSyncAt) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    } @else {
+      <section class="state-card">
+        <strong>No accounts found</strong>
+        <p>Try another search term, status, currency or account type.</p>
+      </section>
+    }
+  }
+</section>

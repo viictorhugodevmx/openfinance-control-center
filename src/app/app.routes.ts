@@ -4,6 +4,7 @@ import { LoginPageComponent } from './features/auth/pages/login-page/login-page.
 import { CustomerDetailPageComponent } from './features/customers/pages/customer-detail-page/customer-detail-page.component';
 import { CustomersPageComponent } from './features/customers/pages/customers-page/customers-page.component';
 import { DashboardPageComponent } from './features/dashboard/pages/dashboard-page/dashboard-page.component';
+import { AccountsPageComponent } from './features/accounts/pages/accounts-page/accounts-page.component';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { ShellComponent } from './layout/shell/shell.component';
@@ -42,6 +43,14 @@ export const routes: Routes = [
       {
         path: 'customers/:id',
         component: CustomerDetailPageComponent,
+        canActivate: [roleGuard],
+        data: {
+          roles: ['admin', 'analyst', 'risk']
+        }
+      },
+      {
+        path: 'accounts',
+        component: AccountsPageComponent,
         canActivate: [roleGuard],
         data: {
           roles: ['admin', 'analyst', 'risk']
