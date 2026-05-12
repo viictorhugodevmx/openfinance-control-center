@@ -1,0 +1,153 @@
+<section class="cashflow-page">
+  <div class="page-hero">
+    <div>
+      <span class="eyebrow">Cashflow intelligence</span>
+      <h2>Cashflow monitor</h2>
+      <p>
+        Transform open finance transactions into income, expense, net movement,
+        category concentration and customer-level liquidity pressure.
+      </p>
+    </div>
+
+    <a routerLink="/dashboard">Back to dashboard</a>
+  </div>
+
+  @if (isLoading()) {
+    <section class="state-card">
+      <div class="loading-orb"></div>
+      <strong>Loading cashflow analysis...</strong>
+      <p>Aggregating income, expenses, categories and customer pressure.</p>
+    </section>
+  } @else {
+    <section class="summary-grid">
+      <article>
+        <span>Total income</span>
+        <strong>{{ formatMoney(totalIncome()) }}</strong>
+        <p>MXN inflow detected</p>
+      </article>
+
+      <article>
+        <span>Total expense</span>
+        <strong>{{ formatMoney(totalExpense()) }}</strong>
+        <p>MXN outflow detected</p>
+      </article>
+
+      <article>
+        <span>Net cashflow</span>
+        <strong [class.negative]="netCashflow() < 0">
+          {{ formatMoney(netCashflow()) }}
+        </strong>
+        <p>Income minus expense</p>
+      </article>
+
+      <article>
+        <span>Expense ratio</span>
+        <strong>{{ expenseRatio() }}%</strong>
+        <p>{{ pressureCustomers() }} customer(s) under pressure</p>
+      </article>
+    </section>
+
+    <section class="cashflow-grid">
+      <article class="panel flow-panel">
+        <div class="panel-heading">
+          <span>Movement split</span>
+          <h3>Income vs expense</h3>
+        </div>
+
+        <div class="flow-visual">
+          <div class="flow-row">
+            <div>
+              <strong>Income</strong>
+              <span>{{ inflowPercentage() }}% of total movement</span>
+            </div>
+
+            <p>{{ formatMoney(totalIncome()) }}</p>
+          </div>
+
+          <div class="bar-track">
+            <div
+              class="bar-fill bar-fill--income"
+              [style.width]="getFlowWidth(inflowPercentage())"
+            ></div>
+          </div>
+
+          <div class="flow-row">
+            <div>
+              <strong>Expense</strong>
+              <span>{{ outflowPercentage() }}% of total movement</span>
+            </div>
+
+            <p>{{ formatMoney(totalExpense()) }}</p>
+          </div>
+
+          <div class="bar-track">
+            <div
+              class="bar-fill bar-fill--expense"
+              [style.width]="getFlowWidth(outflowPercentage())"
+            ></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel categories-panel">
+        <div class="panel-heading">
+          <span>Expense categories</span>
+          <h3>Top outflow concentration</h3>
+        </div>
+
+        <div class="category-list">
+          @for (item of topExpenseCategories(); track item.category) {
+            <div class="category-item">
+              <div class="category-item__header">
+                <strong>{{ item.label }}</strong>
+                <span>{{ formatMoney(item.total) }}</span>
+              </div>
+
+              <div class="bar-track">
+                <div
+                  class="bar-fill bar-fill--category"
+                  [style.width]="getCategoryWidth(item.percentage)"
+                ></div>
+              </div>
+
+              <small>{{ item.percentage }}% of expenses</small>
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="panel customers-panel">
+        <div class="panel-heading">
+          <span>Customer liquidity</span>
+          <h3>Cashflow by customer</h3>
+        </div>
+
+        <div class="customer-list">
+          @for (customer of customerCashflow(); track customer.customerId) {
+            <div class="customer-item">
+              <div>
+                <a [routerLink]="['/customers', customer.customerId]">
+                  {{ customer.customerName }}
+                </a>
+
+                <span>
+                  In {{ formatMoney(customer.income) }} · Out {{ formatMoney(customer.expense) }}
+                </span>
+              </div>
+
+              <div class="customer-item__right">
+                <strong [class.negative]="customer.net < 0">
+                  {{ formatMoney(customer.net) }}
+                </strong>
+
+                <small [class]="'status status--' + customer.status">
+                  {{ customer.status }}
+                </small>
+              </div>
+            </div>
+          }
+        </div>
+      </article>
+    </section>
+  }
+</section>

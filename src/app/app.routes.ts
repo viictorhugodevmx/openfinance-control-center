@@ -6,6 +6,8 @@ import { CustomersPageComponent } from './features/customers/pages/customers-pag
 import { DashboardPageComponent } from './features/dashboard/pages/dashboard-page/dashboard-page.component';
 import { AccountsPageComponent } from './features/accounts/pages/accounts-page/accounts-page.component';
 import { TransactionsPageComponent } from './features/transactions/pages/transactions-page/transactions-page.component';
+import { CashflowPageComponent } from './features/cashflow/pages/cashflow-page/cashflow-page.component';
+import { RiskCenterPageComponent } from './features/risk/pages/risk-center-page/risk-center-page.component';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { ShellComponent } from './layout/shell/shell.component';
@@ -60,6 +62,22 @@ export const routes: Routes = [
       {
         path: 'transactions',
         component: TransactionsPageComponent,
+        canActivate: [roleGuard],
+        data: {
+          roles: ['admin', 'analyst', 'risk']
+        }
+      },
+      {
+        path: 'cashflow',
+        component: CashflowPageComponent,
+        canActivate: [roleGuard],
+        data: {
+          roles: ['admin', 'analyst', 'risk']
+        }
+      },
+      {
+        path: 'risk',
+        component: RiskCenterPageComponent,
         canActivate: [roleGuard],
         data: {
           roles: ['admin', 'analyst', 'risk']

@@ -1,0 +1,159 @@
+<section class="risk-page">
+  <div class="page-hero">
+    <div>
+      <span class="eyebrow">Risk intelligence</span>
+      <h2>Risk Center</h2>
+      <p>
+        Monitor high-risk customers, flagged transactions, consent issues and
+        cashflow pressure using connected open finance data.
+      </p>
+    </div>
+
+    <a routerLink="/dashboard">Back to dashboard</a>
+  </div>
+
+  @if (isLoading()) {
+    <section class="state-card">
+      <div class="loading-orb"></div>
+      <strong>Loading risk signals...</strong>
+      <p>Analyzing customers, transactions, consent status and cashflow pressure.</p>
+    </section>
+  } @else {
+    <section class="summary-grid">
+      <article>
+        <span>Average score</span>
+        <strong>{{ averageScore() }}</strong>
+        <p>{{ getRiskScoreLabel(averageScore()) }}</p>
+      </article>
+
+      <article>
+        <span>Total alerts</span>
+        <strong>{{ totalRiskAlerts() }}</strong>
+        <p>Generated risk signals</p>
+      </article>
+
+      <article>
+        <span>Critical alerts</span>
+        <strong>{{ criticalAlerts() }}</strong>
+        <p>High priority review</p>
+      </article>
+
+      <article>
+        <span>Flagged txns</span>
+        <strong>{{ flaggedTransactions().length }}</strong>
+        <p>Transaction monitoring</p>
+      </article>
+    </section>
+
+    <section class="risk-grid">
+      <article class="panel risk-score-panel">
+        <div class="panel-heading">
+          <span>Portfolio score</span>
+          <h3>Financial health index</h3>
+        </div>
+
+        <div class="score-orb" [class.score-orb--warning]="averageScore() < 75">
+          <strong>{{ averageScore() }}</strong>
+          <span>{{ getRiskScoreLabel(averageScore()) }}</span>
+        </div>
+
+        <div class="severity-row">
+          <div>
+            <strong>{{ severityDistribution().high }}</strong>
+            <span>High</span>
+          </div>
+
+          <div>
+            <strong>{{ severityDistribution().medium }}</strong>
+            <span>Medium</span>
+          </div>
+
+          <div>
+            <strong>{{ severityDistribution().low }}</strong>
+            <span>Low</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel customers-risk-panel">
+        <div class="panel-heading">
+          <span>High risk customers</span>
+          <h3>Priority customer review</h3>
+        </div>
+
+        <div class="customer-risk-list">
+          @for (customer of highRiskCustomers(); track customer.id) {
+            <div class="customer-risk-item">
+              <div>
+                <a [routerLink]="['/customers', customer.id]">
+                  {{ customer.name }}
+                </a>
+
+                <span>
+                  Score {{ customer.financialScore }} · {{ customer.consentStatus }} consent
+                </span>
+              </div>
+
+              <strong>
+                {{ formatMoney(customer.monthlyInflow - customer.monthlyOutflow) }}
+              </strong>
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="panel alerts-panel">
+        <div class="panel-heading">
+          <span>Risk alerts</span>
+          <h3>Generated monitoring signals</h3>
+        </div>
+
+        <div class="alerts-list">
+          @for (alert of riskAlerts(); track alert.id) {
+            <div class="alert-item" [class]="'alert-item--' + alert.severity">
+              <div class="alert-item__dot"></div>
+
+              <div>
+                <div class="alert-item__header">
+                  <strong>{{ alert.title }}</strong>
+                  <span>{{ alert.source }}</span>
+                </div>
+
+                <p>{{ alert.description }}</p>
+
+                <a [routerLink]="['/customers', alert.customerId]">
+                  Review {{ alert.customerName }}
+                </a>
+              </div>
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="panel transactions-panel">
+        <div class="panel-heading">
+          <span>Flagged activity</span>
+          <h3>Transactions requiring review</h3>
+        </div>
+
+        <div class="transaction-list">
+          @for (transaction of flaggedTransactions(); track transaction.id) {
+            <div class="transaction-item">
+              <div>
+                <strong>{{ transaction.description }}</strong>
+                <span>{{ transaction.customerName }} · {{ transaction.bankName }}</span>
+              </div>
+
+              <div class="transaction-item__right">
+                <strong>{{ formatMoney(transaction.amount) }}</strong>
+                <small [class]="'risk-tag risk-tag--' + transaction.riskLevel">
+                  {{ transaction.riskLevel }}
+                </small>
+              </div>
+            </div>
+          }
+        </div>
+      </article>
+    </section>
+  }
+</section>
