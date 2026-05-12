@@ -247,6 +247,17 @@
   }
 }
 
+.status-pill--sandbox {
+  border-color: rgba(37, 99, 235, 0.28);
+  background: rgba(239, 246, 255, 0.9);
+  color: #1d4ed8;
+
+  span {
+    background: #2563eb;
+    box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.16);
+  }
+}
+
 .content {
   width: 100%;
   min-width: 0;

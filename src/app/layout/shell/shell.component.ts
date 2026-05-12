@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { AuthService } from '../../core/auth/auth.service';
+import { AppConfigService } from '../../core/services/app-config.service';
 
 interface NavigationItem {
   label: string;
@@ -19,7 +20,7 @@ interface NavigationItem {
 export class ShellComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
-
+  readonly appConfig = inject(AppConfigService);
   readonly session = this.authService.session;
 
   readonly navigationItems: NavigationItem[] = [

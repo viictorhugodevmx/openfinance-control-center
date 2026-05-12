@@ -28,9 +28,15 @@
     </nav>
 
     <div class="sidebar-card">
-      <span class="sidebar-card__eyebrow">Sandbox mode</span>
-      <strong>Mock data active</strong>
-      <p>Prepared for Open Finance API integration.</p>
+      <span class="sidebar-card__eyebrow">Data source</span>
+      <strong>{{ appConfig.apiMode }} mode active</strong>
+      <p>
+        @if (appConfig.isMockMode()) {
+          Using local professional mocks prepared for API integration.
+        } @else {
+          Connected to sandbox API environment.
+        }
+      </p>
     </div>
   </aside>
 
@@ -42,9 +48,9 @@
       </div>
 
       <div class="topbar__actions">
-        <div class="status-pill">
+        <div class="status-pill" [class.status-pill--sandbox]="appConfig.isSandboxMode()">
           <span></span>
-          API mode: mock
+          API mode: {{ appConfig.apiMode }}
         </div>
 
         @if (session(); as currentSession) {
